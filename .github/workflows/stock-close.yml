@@ -1,0 +1,25 @@
+name: Stock Alert — Close
+
+on:
+  schedule:
+    - cron: '15 20 * * 1-5'  # 4:15 PM EDT (summer)
+    - cron: '15 21 * * 1-5'  # 4:15 PM EST (winter)
+  workflow_dispatch:           # הפעלה ידנית מ-GitHub
+
+jobs:
+  send-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Send close alert
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: node stock-alert.js close

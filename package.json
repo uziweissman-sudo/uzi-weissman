@@ -1,0 +1,14 @@
+{
+  "name": "stock-alerts",
+  "version": "1.0.0",
+  "description": "Daily stock price alerts at market open and close",
+  "main": "stock-alert.js",
+  "scripts": {
+    "open": "node stock-alert.js open",
+    "close": "node stock-alert.js close",
+    "test": "node stock-alert.js open --dry-run"
+  },
+  "dependencies": {
+    "nodemailer": "^8.0.10"
+  }
+}

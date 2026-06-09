@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.stockalert.open</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/node</string>
+        <string>/Users/uziweissman/stock-alerts/stock-alert.js</string>
+        <string>open</string>
+    </array>
+
+    <!-- 16:32 Israel time = 9:32 AM ET (2 min after NYSE open) -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>16</integer>
+        <key>Minute</key>
+        <integer>32</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/uziweissman/stock-alerts/logs/open.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/uziweissman/stock-alerts/logs/open.log</string>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/uziweissman/stock-alerts</string>
+</dict>
+</plist>

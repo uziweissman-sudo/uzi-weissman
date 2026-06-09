@@ -1,0 +1,25 @@
+name: Stock Alert — Open
+
+on:
+  schedule:
+    - cron: '35 13 * * 1-5'  # 9:35 AM EDT (summer)
+    - cron: '35 14 * * 1-5'  # 9:35 AM EST (winter)
+  workflow_dispatch:           # הפעלה ידנית מ-GitHub
+
+jobs:
+  send-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Send open alert
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: node stock-alert.js open
